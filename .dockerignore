@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-*
+coverage
+data
+.git
+.env
+.env.*
+!.env.example
+*.log
+.workbuddy
+.wbapp_*

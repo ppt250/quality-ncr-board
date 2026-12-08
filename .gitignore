@@ -1,0 +1,50 @@
+node_modules/
+.next/
+.next-*/
+out/
+coverage/
+data/
+# 部署制品：构建产物打包，随包分发到托管环境（见 scripts/pack-build.mjs）
+app-build.tgz
+.env
+.env.local
+.env.*.local
+# 本地钉钉凭据（托管环境没有密钥注入能力，靠这个文件跑生产；含密钥，禁止提交）
+dingtalk.local.json
+# 部署态配置：app_mode / session_secret / cron_secret
+runtime.local.json
+*.log
+.DS_Store
+
+# 运行时与本地产物（2026-11-17 补充）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
+
+# 工单：正式工单入版本库，只忽略临时产物（见 docs/agents/issue-tracker.md）
+.scratch/tmp/
+.scratch/**/*.draft.md
+.scratch/**/*.local.*
+
+.scratch/edge-profile*/
+.scratch/*.mjs
+
+# --- Public repo sanitization rules ---
+*.sqlite
+*.sqlite-*
+*.db-*
+.scratch/
+
+# --- Deep scrub rules ---
+handoff/
+HANDOFF.md
+docs/preview/
+
+# --- Final public hygiene rules ---
+docs/CHANGE-*.md

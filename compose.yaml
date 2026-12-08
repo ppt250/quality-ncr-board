@@ -1,0 +1,16 @@
+services:
+  application:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://127.0.0.1:3000}
+      SQLITE_PATH: /data/quality-ncr.sqlite
+    volumes:
+      - qms-sqlite:/data
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  qms-sqlite:
